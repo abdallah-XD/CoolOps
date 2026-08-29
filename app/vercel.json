@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/fortyguard/:path*", "destination": "/api/fortyguard?path=:path*" },
+    { "source": "/(.*)", "destination": "/" }
+  ]
+}

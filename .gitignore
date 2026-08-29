@@ -1,0 +1,31 @@
+# ─── Dependencies ────────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-error.log
+
+# ─── Environment & Secrets ───────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+# (.env.example is tracked)
+
+# ─── Production Build & Cache ─────────────────────────────────────────────────
+dist/
+build/
+.vite/
+*.timestamp-*.mjs
+
+# ─── Logs & Diagnostics ───────────────────────────────────────────────────────
+*.log
+devserver.log
+
+# ─── OS & IDE Artifacts ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# ─── Test Coverage ────────────────────────────────────────────────────────────
+coverage/

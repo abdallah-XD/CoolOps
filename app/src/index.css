@@ -1,0 +1,184 @@
+/* ── Google Fonts: Inter + JetBrains Mono ─────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+/* ── Leaflet core styles ─────────────────────────────────────────── */
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100%;
+  overflow-x: hidden;
+  @apply bg-abyss-950 text-mist-100 antialiased;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+
+/* ── Scrollbars — precision, command-center style ─────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1d2d4a;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #26395e;
+}
+
+/* ── Leaflet: dark command-center theme ──────────────────────── */
+.leaflet-container {
+  background: #050d1c;
+  font-family: 'Inter', system-ui, sans-serif;
+  z-index: 0;
+}
+.leaflet-popup-content-wrapper {
+  background: #0b1220;
+  color: #f0f4fa;
+  border: 1px solid #1d2d4a;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.8);
+}
+.leaflet-popup-tip {
+  background: #0b1220;
+}
+.leaflet-popup-content {
+  margin: 10px 14px;
+  min-width: 180px;
+}
+.leaflet-control-attribution {
+  background: rgba(7, 12, 24, 0.75) !important;
+  color: #5e7090 !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a {
+  color: #8595b0 !important;
+}
+.leaflet-bar a {
+  background: #0f1a2e !important;
+  color: #b0bdd4 !important;
+  border-color: #1d2d4a !important;
+}
+.leaflet-bar a:hover {
+  background: #152038 !important;
+  color: #2dd4bf !important;
+}
+
+/* ── Range input (hour scrubber) ─────────────────────────────── */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 9999px;
+  background: #1d2d4a;
+  outline: none;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(45, 212, 191, 0.5);
+  border: 2px solid #0b1220;
+  transition: transform 0.15s ease;
+}
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  cursor: pointer;
+  border: 2px solid #0b1220;
+}
+
+/* ── Form inputs ─────────────────────────────────────────────── */
+.field-input {
+  @apply w-full rounded-lg border border-abyss-700 bg-abyss-800 px-3 py-1.5
+         text-sm text-mist-100 outline-none transition
+         focus:border-accent/60 focus:ring-1 focus:ring-accent/20
+         placeholder:text-mist-500;
+}
+
+.field-label {
+  @apply mb-1 block text-[10px] font-semibold uppercase tracking-widest text-mist-500;
+}
+
+/* ── Select inputs ────────────────────────────────────────────── */
+select.field-input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235e7090' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* ── Utility classes ─────────────────────────────────────────── */
+.panel-divider {
+  @apply border-t border-abyss-700/60;
+}
+
+.text-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.badge-ring {
+  @apply inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5
+         text-[10px] font-semibold uppercase tracking-widest;
+}
+
+/* ── Animations ───────────────────────────────────────────────── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.22s ease-out;
+}
+.animate-fade-in {
+  animation: fadeIn 0.18s ease-out;
+}
+
+/* ── Satellite basemap dimming ──────────────────────────────────
+   Raw satellite imagery is bright and fights the thermal overlay;
+   dim + desaturate it so heat colors stay the visual focus.      */
+.coolops-dim-satellite {
+  filter: brightness(0.55) saturate(0.75);
+}
+
+/* ── Dark basemap black-crush ───────────────────────────────────
+   Stadia alidade_smooth_dark is navy-dark by default. Applying
+   brightness(0.55) + contrast(1.15) crushes mid-tones to near-
+   black (matching old CARTO Dark Matter look) while keeping the
+   street labels and coastlines readable.                         */
+.coolops-dark-basemap {
+  filter: brightness(0.55) contrast(1.15) saturate(0.9);
+}
