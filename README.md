@@ -8,6 +8,7 @@
 [![Tests](https://img.shields.io/badge/Tests-78%20passing-22c55e?style=flat-square&logo=vitest&logoColor=white)](#testing)
 [![License](https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square)](LICENSE)
 [![FortyGuard](https://img.shields.io/badge/Powered%20by-FortyGuard%20API-ef4444?style=flat-square)](https://fortyguard.com)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-cool--ops--seven.vercel.app-10b981?style=flat-square&logo=vercel&logoColor=white)](https://cool-ops-seven.vercel.app/)
 
 **Built for the FortyGuard Hackathon '26 — Track 1: Resilient Cities & Infrastructure**
 
@@ -17,13 +18,57 @@
 
 ---
 
-## The Problem
+## 📋 Table of Contents
 
-Field operations managers in Phoenix, Houston, and New York City dispatch crews to outdoor worksites every morning using consumer weather apps that show one city-wide temperature. Those tools cannot answer the question that matters at 6 AM:
+- [The Problem](#the-problem)
+- [What It Does](#what-it-does)
+- [Demo](#demo)
+- [Architecture](#architecture)
+- [How We Use the FortyGuard API](#how-we-use-the-fortyguard-api)
+- [Real FortyGuard API Request & Response Example](#real-fortyguard-api-request--response-example)
+- [Risk Engine — 7 Factors](#risk-engine--7-factors)
+- [Quick Start](#quick-start)
+- [Testing](#testing)
+- [Key Features](#key-features)
+- [Known Limitations & Roadmap](#known-limitations--roadmap)
+- [Project Structure](#project-structure)
+- [Hackathon Track](#hackathon-track)
+- [Team](#team)
+- [Live Demo](#live-demo)
+- [License](#license)
+
+---
+
+## ⚠️ The Problem — People Are Dying. The Numbers Keep Rising.
+
+**Heat is the deadliest weather event on Earth.** Not hurricanes. Not floods. Not wildfires. **Heat.**
+
+And the numbers don't lie — they get worse every single year:
+
+- 🇺🇸 **2023:** More than **2,300 Americans** died from heat — the highest number ever recorded in U.S. history.
+- 🌍 The WHO estimates extreme heat kills **166,000+ people annually** across the globe.
+- 📈 **2024 was the hottest year in recorded human history.** 2025 broke that record again.
+- 🔥 **2026 — the summer we're in right now** — is on track to be even more extreme. Heat warnings across Phoenix, Houston, and dozens of U.S. cities are breaking records weekly.
+
+The victims aren't random. They're overwhelmingly **outdoor workers**:
+> Electricians. Road crews. Utility technicians. Construction workers.
+> People doing the essential work that keeps our cities running — under direct sun, for hours at a time.
+
+**Almost every one of these deaths was preventable.**
+
+---
+
+The problem isn't that managers don't care. They do.
+
+The problem is that every morning, they make **life-or-death scheduling decisions** using a consumer weather app that shows **one number for an entire city.**
+
+That one number cannot answer the question that actually matters at 6 AM:
 
 > *"Can we safely send **this crew**, to **this zone**, at **this hour** — or do we need to reschedule?"*
 
-Every existing heat tool stops at visualization. **CoolOps AI makes the scheduling decision.**
+Every tool that exists today stops at visualization. They show you a colored map and leave you to guess.
+
+**CoolOps AI doesn't guess. It makes the decision — with a fully auditable, data-grounded score for every task, every zone, every hour.**
 
 ---
 
@@ -420,6 +465,23 @@ coolops-ai/
 |-----|---------|
 | [PITCH.md](PITCH.md) | 90-second pitch narrative for judges |
 | [SUBMISSION.md](SUBMISSION.md) | One-line description + written project summary |
+
+---
+
+## Team
+
+| Name | Role | GitHub |
+|------|------|--------|
+| **Abdallah Abdelqader El-Mallah** | Lead Developer & Architect | [@abdallah-XD](https://github.com/abdallah-XD) |
+| **Seif Eldein Ayman** | Developer & Researcher | [@Seif-Ayman1](https://github.com/Seif-Ayman1) |
+
+---
+
+## Live Demo
+
+🔗 **[https://cool-ops-seven.vercel.app/](https://cool-ops-seven.vercel.app/)**
+
+> Open in a private/incognito window — no login required.
 
 ---
 
