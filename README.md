@@ -5,7 +5,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-18-61dafb?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-5-646cff?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Tests](https://img.shields.io/badge/Tests-78%20passing-22c55e?style=flat-square&logo=vitest&logoColor=white)](#testing)
+[![Tests](https://github.com/abdallah-XD/CoolOps/actions/workflows/tests.yml/badge.svg)](https://github.com/abdallah-XD/CoolOps/actions/workflows/tests.yml)
 [![License](https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square)](LICENSE)
 [![FortyGuard](https://img.shields.io/badge/Powered%20by-FortyGuard%20API-ef4444?style=flat-square)](https://fortyguard.com)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-cool--ops--seven.vercel.app-10b981?style=flat-square&logo=vercel&logoColor=white)](https://cool-ops-seven.vercel.app/)
@@ -39,22 +39,19 @@
 
 ---
 
-## ⚠️ The Problem — People Are Dying. The Numbers Keep Rising.
+## The Problem
 
-**Heat is the deadliest weather event on Earth.** Not hurricanes. Not floods. Not wildfires. **Heat.**
+**Extreme heat is one of the deadliest weather hazards there is, and the toll is rising.**
 
-And the numbers don't lie — they get worse every single year:
+- 🇺🇸 **2,325 heat-related deaths** were recorded in the United States in 2023, the most since the data starts in 1999 ([study in JAMA, reported by CBS News](https://www.cbsnews.com/news/heat-related-deaths-american-medical-association/)).
+- 🌍 The WHO puts the worldwide toll at about **489,000 heat-related deaths a year** between 2000 and 2019 ([WHO](https://www.who.int/news/item/25-07-2024-united-nations-secretary-general-calls-for-global-action-on-extreme-heat)).
+- 📈 **2023, 2024 and 2025 were the three warmest years on record**, with 2024 the warmest ([WMO](https://wmo.int/media/press-release/wmo-confirms-2025-was-one-of-warmest-years-record)).
 
-- 🇺🇸 **2023:** More than **2,300 Americans** died from heat — the highest number ever recorded in U.S. history.
-- 🌍 The WHO estimates extreme heat kills **166,000+ people annually** across the globe.
-- 📈 **2024 was the hottest year in recorded human history.** 2025 broke that record again.
-- 🔥 **2026 — the summer we're in right now** — is on track to be even more extreme. Heat warnings across Phoenix, Houston, and dozens of U.S. cities are breaking records weekly.
-
-The victims aren't random. They're overwhelmingly **outdoor workers**:
+People who work outdoors carry much of that risk:
 > Electricians. Road crews. Utility technicians. Construction workers.
 > People doing the essential work that keeps our cities running — under direct sun, for hours at a time.
 
-**Almost every one of these deaths was preventable.**
+**Many of these deaths can be prevented by moving the work to a safer hour or place.**
 
 ---
 
@@ -185,6 +182,7 @@ Submits an async heat intelligence job. `reportService.ts` polls `GET /v1/status
 - `FORTYGUARD_API_KEY` is **server-side only** — never compiled into the browser bundle
 - Vite dev proxy (`vite.config.ts`) injects the `api-key` header server-to-server
 - Browser receives only a compile-time boolean `__VITE_HAS_API_KEY__`
+- The Vercel function in `app/api/fortyguard.js` forwards only the four calls the app makes
 - **Credit-disciplined**: 30-minute response caching + in-flight deduplication + bounded polling
 - `CreditGuard` module enforces a daily submission ceiling (20 heatmap jobs / 140 env calls) with localStorage persistence and automatic daily auto-refill
 
@@ -314,8 +312,8 @@ api-key: [REDACTED_SERVER_SIDE]
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/YOUR_USERNAME/coolops-ai.git
-cd coolops-ai/app
+git clone https://github.com/abdallah-XD/CoolOps.git
+cd CoolOps/app
 
 # 2. Install dependencies
 npm install
@@ -361,7 +359,7 @@ Without an API key, the app runs in **Demo Mode** — a deterministic mock using
 
 ```bash
 cd app
-npm test          # 78 deterministic unit tests — all passing
+npm test          # 85 unit tests
 npx tsc --noEmit  # TypeScript strict check — zero errors
 ```
 
@@ -373,9 +371,10 @@ npx tsc --noEmit  # TypeScript strict check — zero errors
 ✓ src/services/fortyguard/adapters.test.ts     (15 tests)
 ✓ src/services/heatService.test.ts              (3 tests)
 ✓ src/ai/copilotEngine.test.ts                  (8 tests)
+✓ api/fortyguard.test.js                        (7 tests)
 
-Test Files  7 passed (7)
-     Tests  78 passed (78)
+Test Files  8 passed (8)
+     Tests  85 passed (85)
 ```
 
 ---
@@ -404,7 +403,7 @@ Five scenario types with before/after comparison, computed in < 1 ms:
 
 ### 🤖 AI Copilot
 - 7 operational intents: risk assessment, scheduling, zone comparison, crew guidance, scenario simulation, what-if, alert summary
-- Every answer strictly grounded in engine output — no hallucination possible
+- Answers are built from the engine's own output by fixed rules, not written by a language model
 - Auto-populates contextual answer on mount for the selected task
 
 ### 🔔 Alerts Feed

@@ -1,7 +1,7 @@
 # CoolOps AI — Manual QA Checklist (SOP §22)
 
 Run through this list before recording the demo or presenting to judges.
-Automated coverage: `npm test` (78 tests) — this document covers what only a human eye can catch.
+Automated coverage: `npm test` (85 tests) — this document covers what only a human eye can catch.
 
 ## 1. Core demo workflow (90-second path)
 
