@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/banner.webp" alt="CoolOps AI: street-level heat turned into one decision, which crew, which zone, which hour" width="100%">
+</p>
+
 # CoolOps AI — Heat-Safe Field Operations Intelligence
 
 <div align="center">
@@ -15,6 +19,8 @@
 *An AI command center that converts FortyGuard hyperlocal heat data into real-time scheduling decisions for outdoor field crews — not just maps.*
 
 </div>
+
+![The dashboard in demo mode: moving a job to the coolest zone takes its risk from 95 to 70](docs/app.webp)
 
 ---
 
@@ -82,9 +88,9 @@ CoolOps AI is a real-time command center that converts FortyGuard hyperlocal tem
 
 Every answer is grounded in live [FortyGuard](https://fortyguard.com) hyperlocal temperature data — not a language model making things up.
 
-### Key Result (Measured in Live Data)
+### Key Result (built-in Phoenix demo data)
 > Zone D (South Phoenix Industrial) at 13:00 → **95/100 Severe**  
-> Move crew to Zone F (Papago Park) → **69/100 High** — **−26 points, −27% relative reduction**
+> Move crew to Zone F (Papago Park) → **70/100 High** — **−25 points, −26% relative reduction**
 
 ---
 
@@ -103,7 +109,7 @@ Every answer is grounded in live [FortyGuard](https://fortyguard.com) hyperlocal
 | 0:00–0:15 | Open dashboard | Header data-source badge · Phoenix 14:00 · thermal map |
 | 0:15–0:35 | Click Zone D (South Phoenix Industrial) | 46.7°C / feels-like 48.5°C · 24h area chart |
 | 0:35–0:55 | Task Board → "Electrical Substation Inspection" | **Score 95/100 — Severe** · 7-factor breakdown |
-| 0:55–1:10 | Simulation → "Move to coolest zone" | **69/100 (−26 pts) · Severe → High** |
+| 0:55–1:10 | Simulation → "Move to coolest zone" | **70/100 (−25 pts) · Severe → High** |
 | 1:10–1:25 | Copilot: *"Safest time for Zone D work today?"* | Engine-grounded answer with hour curve |
 | 1:25–1:30 | Alerts Feed | Critical alert Zone D · Warning Zone C |
 
@@ -111,53 +117,20 @@ Every answer is grounded in live [FortyGuard](https://fortyguard.com) hyperlocal
 
 ## Architecture
 
-```
-  FortyGuard Temperature API (api.fortyguard.com)
-  ┌──────────────────────────────────────────────┐
-  │  POST /v1/heatmap      → GeoJSON thermal     │
-  │                           tiles (13k+/zone)  │
-  │  POST /v1/env_params   → heat index, AQI,    │
-  │                           solar irradiance   │
-  │  POST /v1/heat_intelligence → async PDF      │
-  │                               intel report   │
-  └──────────────────┬───────────────────────────┘
-                     │  api-key injected server-side
-                     │  (Vite proxy — no key in browser)
-                     ▼
-         ┌───────────────────────────┐
-         │  fortyguard/ services     │
-         │  heatmapService.ts        │
-         │  envParamsService.ts      │
-         │  reportService.ts         │
-         └──────────────┬────────────┘
-                        │  graceful fallback on any error
-                        ▼
-         ┌───────────────────────────┐
-         │  mock/mockProvider.ts     │
-         │  Deterministic diurnal    │
-         │  curves — demo never      │
-         │  breaks without a key     │
-         └──────────────┬────────────┘
-                        │
-  ┌─────────────────────▼──────────────────────────────┐
-  │                Domain Engine Layer                  │
-  │  riskEngine.ts          7-factor weighted 0–100     │
-  │  schedulingEngine.ts    Safer-window finder         │
-  │  recommendationEngine.ts  7 operational rules       │
-  │  scenarioEngine.ts      What-if simulator           │
-  └─────────────────────┬──────────────────────────────┘
-                        │
-  ┌─────────────────────▼──────────────────────────────┐
-  │                Copilot Engine                       │
-  │  Intent detection + structured answer builder      │
-  │  Deterministic — every answer grounded in engine   │
-  └─────────────────────┬──────────────────────────────┘
-                        │
-  ┌─────────────────────▼──────────────────────────────┐
-  │                React UI (Vite)                      │
-  │  Header · KPI Strip · Heat Map · Zone Detail        │
-  │  Task Board · Simulation Panel · Copilot · Alerts  │
-  └────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+  A[FortyGuard Temperature API<br>heatmap · env_params · heat_intelligence] -->|key stays on the server| B[Services and normalizers]
+  M[Demo data<br>fixed daily curves] -.->|used on any error| B
+  B --> R[Risk engine<br>7 factors, 0 to 100]
+  R --> S[Safer window]
+  R --> W[What-if scenarios]
+  R --> O[7 operating rules]
+  S --> C[Copilot<br>answers built from the engine]
+  W --> C
+  O --> C
+  C --> U[React dashboard<br>map · tasks · simulation · alerts]
+  S --> U
+  W --> U
 ```
 
 ---
@@ -187,6 +160,9 @@ Submits an async heat intelligence job. `reportService.ts` polls `GET /v1/status
 - `CreditGuard` module enforces a daily submission ceiling (20 heatmap jobs / 140 env calls) with localStorage persistence and automatic daily auto-refill
 
 ### Real FortyGuard API Request & Response Example
+
+<details>
+<summary>Show the requests and responses</summary>
 
 #### 1. Environmental Parameters (`POST /v1/env_params`)
 
@@ -283,6 +259,8 @@ api-key: [REDACTED_SERVER_SIDE]
   }
 }
 ```
+
+</details>
 
 ---
 
@@ -397,7 +375,7 @@ Test Files  8 passed (8)
 Five scenario types with before/after comparison, computed in < 1 ms:
 - **Shift start time** (±2h, ±4h)
 - **Cut duration 50%**
-- **Move to coolest available zone** — highest-impact *(Zone D → Zone F: −26 pts)*
+- **Move to coolest available zone** — highest-impact *(Zone D → Zone F: −25 pts)*
 - **Split into 2 windows**
 - **Add a team member**
 
